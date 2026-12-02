@@ -1,7 +1,7 @@
 blank_issues_enabled: true
 contact_links:
   - name: Feature idea or "does Orbit do X?"
-    url: https://github.com/justinwilliames/orbit/issues/new/choose
+    url: https://github.com/justinwilliames/orbit-mcp/issues/new/choose
     about: Open an issue. Orbit is 86 skills deep and the answer is often "yes, it's called something else".
   - name: Guides, courses and the free web apps
     url: https://yourorbit.team

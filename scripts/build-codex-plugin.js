@@ -34,7 +34,7 @@ fs.writeFileSync(
   path.join(marketplaceDir, "marketplace.json"),
   `${JSON.stringify({
     name: "orbit",
-    interface: { displayName: "Orbit" },
+    interface: { displayName: "Orbit MCP" },
     plugins: [{
       name: "orbit",
       source: { source: "local", path: "./plugins/orbit" },

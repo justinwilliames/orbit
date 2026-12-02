@@ -1,7 +1,7 @@
 {
   "manifest_version": "0.2",
   "name": "orbit-lifecycle-system",
-  "display_name": "Orbit",
+  "display_name": "Orbit MCP",
   "version": "0.46.0",
   "icon": "icon.png",
   "description": "Orbit checks every email in a real browser before you send it — the first thing it ever caught was its own brand colour, too faint to read. It turns the emails you already send into a design system and lifecycle brain Claude can build from. 86 skills and 147 tools, with native Braze, Iterable, Customer.io, Klaviyo, Mailchimp, Salesforce Marketing Cloud, Stripo and Figma. Free and open source (MIT). Runs locally, with no account and no licence key.",
@@ -12,7 +12,7 @@
   },
   "homepage": "https://yourorbit.team",
   "privacy_policies": [
-    "https://github.com/justinwilliames/orbit/blob/main/PRIVACY.md"
+    "https://github.com/justinwilliames/orbit-mcp/blob/main/PRIVACY.md"
   ],
   "license": "MIT",
   "server": {

@@ -1,18 +1,18 @@
-# Orbit
+# Orbit MCP
 
 **A lifecycle marketer for Claude and Codex.** It checks every email in a real browser before you send it — the first thing it ever caught was its own brand colour, too faint to read — and turns the emails you already send into a design system.
 
-**Free and open source (MIT). Runs locally.** No account, no licence key, no telemetry, no Orbit server. Install it from a clone with Node 20+ ([steps](#install)). Your ESP and API keys stay on your machine and go only to the platforms you connect.
+**Free and open source (MIT). Runs locally.** No account, no licence key, no telemetry, no hosted server. Install it from a clone with Node 20+ ([steps](#install)). Your ESP and API keys stay on your machine and go only to the platforms you connect.
 
-Orbit is the free, open core of **[Orbit: AI Command Centre](https://yourorbit.team?utm_source=github&utm_medium=readme&utm_campaign=orbit_mcp)**, the companion desktop app.
+Orbit MCP is the free, open source server. **[Orbit](https://yourorbit.team?utm_source=github&utm_medium=readme&utm_campaign=orbit_mcp)** is the paid desktop app, a command centre for your AI agents. You don't need it to use Orbit MCP.
 
-Orbit is an MCP extension that gives Claude a senior lifecycle operator's playbook: 86 skills and 147 tools spanning email and MJML, render QA, segmentation maths, deliverability, brand voice, Figma import, Notion export, diagram generation, and the sending layer itself — Braze, Stripo, Klaviyo, Iterable and the rest. Ask Claude a lifecycle question and it answers like someone who has shipped the program, not like someone who has read about it.
+Orbit MCP gives Claude a senior lifecycle operator's playbook: 86 skills and 147 tools spanning email and MJML, render QA, segmentation maths, deliverability, brand voice, Figma import, Notion export, diagram generation, and the sending layer itself — Braze, Stripo, Klaviyo, Iterable and the rest. Ask Claude a lifecycle question and it answers like someone who has shipped the program, not like someone who has read about it.
 
 Most "AI for marketing" tools hand you generic email advice. Orbit carries the production-tested mechanics generic reasoning doesn't have — what a real browser reveals that a linter cannot, the Liquid branch nobody test-rendered until it shipped blank, Gmail's clipping limit cutting an email off mid-template, the Braze Canvas QA checklist, the Stripo push trap that silently drops slot values. That's the difference between a draft you can ship and a draft you have to redo.
 
 ## Check it installed, in ten seconds
 
-Install Orbit for your app ([steps](#install)), then paste this into Claude or Codex:
+Install Orbit MCP for your app ([steps](#install)), then paste this into Claude or Codex:
 
 > Run `orbit_check_setup` and tell me what's ready and what still needs a credential.
 
@@ -89,8 +89,8 @@ There is no packaged release yet, so Orbit installs from a clone. You need Git a
 <!-- RELEASE: when a GitHub Release exists, add the download steps here and drop the line above. -->
 
 ```bash
-git clone https://github.com/justinwilliames/orbit.git
-cd orbit
+git clone https://github.com/justinwilliames/orbit-mcp.git
+cd orbit-mcp
 npm ci
 ```
 
@@ -98,7 +98,7 @@ Platform credentials — Braze, Stripo, Figma, Klaviyo and the rest — are opti
 
 ### Claude Code
 
-From the `orbit` folder:
+From the `orbit-mcp` folder:
 
 ```bash
 claude mcp add --scope user orbit -- node "$PWD/server/index.js"
@@ -111,7 +111,7 @@ Start a new session. To update, run `git pull && npm ci`.
 Quickest route: add this to `claude_desktop_config.json` (Settings → Developer → Edit Config), with the full path to your clone, then restart Claude Desktop.
 
 ```json
-{ "mcpServers": { "orbit": { "command": "node", "args": ["/full/path/to/orbit/server/index.js"] } } }
+{ "mcpServers": { "orbit": { "command": "node", "args": ["/full/path/to/orbit-mcp/server/index.js"] } } }
 ```
 
 Or build the extension and double-click the file it makes. The build runs the whole test suite, so allow about ten minutes:
@@ -131,7 +131,7 @@ Restart the ChatGPT desktop app and open a new Codex task. The installer puts th
 
 ## The companion app
 
-Orbit runs fully inside Claude and Codex. **[Orbit: AI Command Centre](https://yourorbit.team?utm_source=github&utm_medium=readme&utm_campaign=orbit_mcp)** is the desktop app built around it. The practitioner guides bundled here are also published on the site, at [yourorbit.team/guides](https://yourorbit.team/guides?utm_source=github&utm_medium=readme&utm_campaign=orbit_mcp).
+Orbit MCP runs fully inside Claude and Codex. **[Orbit](https://yourorbit.team?utm_source=github&utm_medium=readme&utm_campaign=orbit_mcp)** is the paid desktop app. The practitioner guides bundled here are also published on the site, at [yourorbit.team/guides](https://yourorbit.team/guides?utm_source=github&utm_medium=readme&utm_campaign=orbit_mcp).
 
 ## What Orbit sends home
 
@@ -150,7 +150,7 @@ reproduce. One JSON line per tool call lands in
 and a *hash* of the arguments — never the arguments themselves, never your
 content, never a credential. Safe to paste into an issue as-is.
 
-Then [open a bug report](https://github.com/justinwilliames/orbit/issues/new/choose).
+Then [open a bug report](https://github.com/justinwilliames/orbit-mcp/issues/new/choose).
 The template asks for the version, the host app, `orbit_check_setup`, and
 that trace line. Orbit runs locally against accounts nobody else can see,
 so those four things are the difference between a fix and a guessing game.

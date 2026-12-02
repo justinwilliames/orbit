@@ -34,7 +34,7 @@ There are two source paths you can point CLI at:
 | Source | Path | When to pick it |
 |---|---|---|
 | Unpacked MCPB | `~/Library/Application Support/Claude/Claude Extensions/local.mcpb.<id>/server/index.js` | You want CLI to match Desktop exactly, including auto-updates. Path changes if Desktop bumps the version. |
-| Dev source (recommended for contributors) | `~/orbit/server/index.js` | You want CLI to run the latest local checkout. Stable path. Decouples from Desktop's update cycle. |
+| Dev source (recommended for contributors) | `~/orbit-mcp/server/index.js` | You want CLI to run the latest local checkout. Stable path. Decouples from Desktop's update cycle. |
 
 **Zero-credential quickstart.** This is the command that works today, with
 nothing configured — skill routing, template loading, validators, lifecycle
@@ -42,7 +42,7 @@ diagrams, brand-header spec generation, and workspace bootstrap all run on it
 as-is (see "What Works Without Extra Keys" below):
 
 ```bash
-claude mcp add --scope user orbit -- node /path/to/orbit/server/index.js
+claude mcp add --scope user orbit -- node /path/to/orbit-mcp/server/index.js
 ```
 
 **Full registration.** Add credentials only for the features that need them —
@@ -63,7 +63,7 @@ claude mcp add --scope user \
   --env=ORBIT_STRIPO_REST_API_TOKEN='<token>' \
   --env=ORBIT_STRIPO_WORKSPACE_ID='<id>' \
   --env=ORBIT_STRIPO_MASTER_TEMPLATE_ID='<id>' \
-  orbit -- node /path/to/orbit/server/index.js
+  orbit -- node /path/to/orbit-mcp/server/index.js
 ```
 
 Three things to know:
@@ -196,7 +196,7 @@ credentials, so the file is safe to attach to a bug report as-is. Read it
 yourself first if you like — `outcome` and `duration_ms` on the failing
 line usually say which layer gave up.
 
-Then open an issue with it: <https://github.com/justinwilliames/orbit/issues/new/choose>.
+Then open an issue with it: <https://github.com/justinwilliames/orbit-mcp/issues/new/choose>.
 The bug template asks for the four things needed to reproduce anything —
 your Orbit version, your host app, the `orbit_check_setup` output, and the
 trace line. Without them a bug report is a guess, and Orbit is a local

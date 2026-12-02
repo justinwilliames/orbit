@@ -20,4 +20,4 @@ The installer keeps Orbit at `~/plugins/orbit` and adds it to the personal Codex
 
 To verify the install, ask Codex: **Check my Orbit setup.**
 
-Source and any future releases: https://github.com/justinwilliames/orbit
+Source and any future releases: https://github.com/justinwilliames/orbit-mcp

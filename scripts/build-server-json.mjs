@@ -90,7 +90,7 @@ template.version = version;
 template.packages = template.packages.map((pkg) => ({
   ...pkg,
   identifier:
-    "https://github.com/justinwilliames/orbit/releases/download/" +
+    "https://github.com/justinwilliames/orbit-mcp/releases/download/" +
     `v${version}/${path.basename(assetPath)}`,
   fileSha256: sha256,
 }));

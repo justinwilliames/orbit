@@ -4,7 +4,7 @@
  *
  * ONE SOURCE: GitHub Releases for this public repo. Orbit is free and open
  * source and has no server of its own, so the only place a release is
- * published is https://github.com/justinwilliames/orbit/releases.
+ * published is https://github.com/justinwilliames/orbit-mcp/releases.
  * The check sends nothing beyond an unauthenticated GET to the public GitHub
  * API, and it only runs when the user asks (orbit_check_version) or has
  * opted in to the startup check (ORBIT_UPDATE_CHECK=1).
@@ -16,7 +16,7 @@
 
 import { fetchWithRetry, getBreaker } from "./orbit-resilience.js";
 
-export const RELEASES_URL = "https://github.com/justinwilliames/orbit/releases/latest";
+export const RELEASES_URL = "https://github.com/justinwilliames/orbit-mcp/releases/latest";
 
 function installSteps() {
   if (process.env.ORBIT_CLIENT === "codex") {
@@ -37,7 +37,7 @@ const SOURCES = [
   {
     id: "github_releases",
     label: "GitHub Releases",
-    url: "https://api.github.com/repos/justinwilliames/orbit/releases/latest",
+    url: "https://api.github.com/repos/justinwilliames/orbit-mcp/releases/latest",
     breaker: getBreaker("github-releases"),
     extract: (d) => (typeof d?.tag_name === "string" ? d.tag_name.replace(/^v/, "") : null)
   }

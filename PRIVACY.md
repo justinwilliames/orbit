@@ -12,7 +12,7 @@ The one optional exception is the update check. It is off unless you tick
 **Check for Orbit updates on startup** in the extension settings or set
 `ORBIT_UPDATE_CHECK=1`. When on, Orbit makes one unauthenticated GET a day to
 the public GitHub API
-(`https://api.github.com/repos/justinwilliames/orbit/releases/latest`)
+(`https://api.github.com/repos/justinwilliames/orbit-mcp/releases/latest`)
 and caches the answer at `~/.orbit/version-cache.json`. It sends no
 identifiers, no usage and no arguments. `orbit_check_version` makes the same
 request, and only when you call it.

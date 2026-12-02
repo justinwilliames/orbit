@@ -33,7 +33,7 @@ function producerShape({ status, installed, latest }) {
     latest_version: latest,
     source: "github_releases",
     message: "…",
-    download_url: "https://github.com/justinwilliames/orbit/releases/latest",
+    download_url: "https://github.com/justinwilliames/orbit-mcp/releases/latest",
     suggested_next_steps: [],
   };
 }
@@ -49,7 +49,7 @@ describe("Version nag — the only channel that reaches an existing install", ()
     assert.equal(nag.latest_version, "0.29.0");
     assert.equal(nag.installed_version, "0.28.0");
     // Free and open source: the download is the public GitHub release.
-    assert.match(nag.download_url, /github\.com\/justinwilliames\/orbit\/releases/);
+    assert.match(nag.download_url, /github\.com\/justinwilliames\/orbit-mcp\/releases/);
     assert.doesNotMatch(nag.notes, /activation key/i, "there is no key to carry over");
   });
 
@@ -160,7 +160,7 @@ describe("Version check — one stale source cannot decide the answer", () => {
       "utf8"
     );
     assert.doesNotMatch(raw, /yourorbit\.team|registry\.modelcontextprotocol\.io/, "a private or dead source is back");
-    assert.match(raw, /api\.github\.com\/repos\/justinwilliames\/orbit\/releases\/latest/, "the GitHub source is gone");
+    assert.match(raw, /api\.github\.com\/repos\/justinwilliames\/orbit-mcp\/releases\/latest/, "the GitHub source is gone");
     assert.match(raw, /tag_name/, "the reader stopped reading the release tag");
   });
 });
