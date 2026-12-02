@@ -2,7 +2,7 @@
 
 **A lifecycle marketer for Claude and Codex.** It checks every email in a real browser before you send it — the first thing it ever caught was its own brand colour, too faint to read — and turns the emails you already send into a design system.
 
-**Free and open source (MIT). Runs locally.** No account, no licence key, no telemetry, no Orbit server. Download it from [GitHub Releases](https://github.com/justinwilliames/orbit/releases/latest), double-click, done. Your ESP and API keys stay on your machine and go only to the platforms you connect.
+**Free and open source (MIT). Runs locally.** No account, no licence key, no telemetry, no Orbit server. Install it from a clone with Node 20+ ([steps](#install)). Your ESP and API keys stay on your machine and go only to the platforms you connect.
 
 Orbit is the free, open core of **[Orbit: AI Command Centre](https://yourorbit.team?utm_source=github&utm_medium=readme&utm_campaign=orbit_mcp)**, the companion desktop app.
 
@@ -12,7 +12,7 @@ Most "AI for marketing" tools hand you generic email advice. Orbit carries the p
 
 ## Check it installed, in ten seconds
 
-Install the package for your app (steps below), then paste this into Claude or Codex:
+Install Orbit for your app ([steps](#install)), then paste this into Claude or Codex:
 
 > Run `orbit_check_setup` and tell me what's ready and what still needs a credential.
 
@@ -84,38 +84,50 @@ Orbit degrades cleanly and tells you what's missing when a tool needs a credenti
 
 ## Install
 
-Orbit needs Node 20+ only for the Codex install; Claude Desktop ships its own runtime.
+There is no packaged release yet, so Orbit installs from a clone. You need Git and Node 20+.
 
-### Claude Desktop
-
-1. Download **`orbit-lifecycle-marketing-system-for-claude.mcpb`** from the [latest release](https://github.com/justinwilliames/orbit/releases/latest).
-2. Double-click the downloaded file and approve the Orbit extension in Claude Desktop.
-3. Optional: open **Settings → Extensions → Orbit** and add credentials for the platforms you use.
-4. Ask Claude: **Check my Orbit setup.**
-
-Installing a newer `.mcpb` replaces the older version in place; no uninstall is needed.
-
-### Codex
-
-1. Download **`orbit-lifecycle-marketing-system-for-codex.zip`** from the [latest release](https://github.com/justinwilliames/orbit/releases/latest).
-2. Extract the ZIP.
-3. On macOS or Linux, open Terminal in the extracted folder and run `bash install.sh`. On Windows, open PowerShell there and run `.\install.ps1`.
-4. Restart the ChatGPT desktop app, then open a new Codex task.
-5. Ask Codex: **Check my Orbit setup.**
-
-The Codex installer puts the plugin in `~/plugins/orbit` and registers it in your personal Codex marketplace. Optional platform credentials go in `~/.orbit/config.json` as `ORBIT_*` keys.
-
-### From source
+<!-- RELEASE: when a GitHub Release exists, add the download steps here and drop the line above. -->
 
 ```bash
 git clone https://github.com/justinwilliames/orbit.git
 cd orbit
 npm ci
-npm test
-npm run pack        # builds orbit-lifecycle-marketing-system-for-claude.mcpb
 ```
 
-Platform credentials — Braze, Stripo, Figma, Klaviyo and the rest — are optional and stay local to your machine.
+Platform credentials — Braze, Stripo, Figma, Klaviyo and the rest — are optional and stay local to your machine. After any install, ask **Check my Orbit setup.**
+
+### Claude Code
+
+From the `orbit` folder:
+
+```bash
+claude mcp add --scope user orbit -- node "$PWD/server/index.js"
+```
+
+Start a new session. To update, run `git pull && npm ci`.
+
+### Claude Desktop
+
+Quickest route: add this to `claude_desktop_config.json` (Settings → Developer → Edit Config), with the full path to your clone, then restart Claude Desktop.
+
+```json
+{ "mcpServers": { "orbit": { "command": "node", "args": ["/full/path/to/orbit/server/index.js"] } } }
+```
+
+Or build the extension and double-click the file it makes. The build runs the whole test suite, so allow about ten minutes:
+
+```bash
+npm run pack        # makes orbit-lifecycle-marketing-system-for-claude.mcpb
+```
+
+### Codex
+
+```bash
+npm run pack:codex  # makes the installer in .codex-build; also runs the test suite
+bash .codex-build/install.sh        # Windows: .\.codex-build\install.ps1
+```
+
+Restart the ChatGPT desktop app and open a new Codex task. The installer puts the plugin in `~/plugins/orbit` and registers it in your personal Codex marketplace. Optional platform credentials go in `~/.orbit/config.json` as `ORBIT_*` keys.
 
 ## The companion app
 
@@ -127,7 +139,7 @@ Nothing. There is no telemetry and no licence check. The only call Orbit can mak
 
 ## Licence
 
-MIT — see [LICENSE](LICENSE). Free to use, modify and redistribute.
+MIT — see [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md). Free to use, modify and redistribute.
 
 ## Something broken?
 

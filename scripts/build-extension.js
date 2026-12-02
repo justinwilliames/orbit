@@ -110,6 +110,7 @@ const COPY_PATHS = [
   // a formality. Same rule as PRIVACY.md above: a notice that does not
   // ship has not been given.
   "LICENSE",
+  "THIRD_PARTY_NOTICES.md",
   "data",
   "docs",
   "skills",

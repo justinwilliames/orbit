@@ -39,7 +39,7 @@ test("Codex distribution contains instructions and installers for supported oper
   assert.match(instructions, /## Windows/);
   assert.match(instructions, /install\.ps1/);
   assert.match(instructions, /Check my Orbit setup/);
-  assert.match(instructions, /github\.com\/justinwilliames\/orbit\/releases/);
+  assert.match(instructions, /github\.com\/justinwilliames\/orbit/);
   assert.doesNotMatch(instructions, /activation key/i);
   assert.ok(fs.existsSync(path.join(root, "codex-installer/install.sh")));
   assert.ok(fs.existsSync(path.join(root, "codex-installer/install.ps1")));

@@ -1,20 +1,20 @@
 # Orbit Setup
 
-Orbit is free and open source. It runs locally in Claude Desktop, Codex and, optionally, Claude Code CLI. Claude Desktop and Codex have separate downloads on the [latest GitHub release](https://github.com/justinwilliames/orbit/releases/latest).
+Orbit is free and open source. It runs locally in Claude Desktop, Codex and, optionally, Claude Code CLI. There is no packaged release yet: install from a clone, following [Install](../README.md#install).
 
 ## Codex Setup
 
-1. Download **`orbit-lifecycle-marketing-system-for-codex.zip`** from the [latest GitHub release](https://github.com/justinwilliames/orbit/releases/latest).
-2. Extract the ZIP.
-3. On macOS or Linux, open Terminal in the extracted folder and run `bash install.sh`. On Windows, open PowerShell there and run `.\install.ps1`.
+1. Clone the repo and run `npm ci`.
+2. Run `npm run pack:codex`.
+3. Run `bash .codex-build/install.sh` (Windows: `.\.codex-build\install.ps1`).
 4. Restart the ChatGPT desktop app and open a new Codex task.
 5. Ask Codex: **Check my Orbit setup.**
 
-The installer copies Orbit to `~/plugins/orbit`, adds it to the personal Codex marketplace at `~/.agents/plugins/marketplace.json`. Optional platform credentials go in `~/.orbit/config.json`. Re-run the installer from a newer ZIP to update Orbit.
+The installer copies Orbit to `~/plugins/orbit`, adds it to the personal Codex marketplace at `~/.agents/plugins/marketplace.json`. Optional platform credentials go in `~/.orbit/config.json`. To update, pull, run `npm ci`, rebuild and re-run the installer.
 
 ## Core Setup (Claude Desktop)
 
-1. Download the Orbit `.mcpb` from the [latest GitHub release](https://github.com/justinwilliames/orbit/releases/latest) and double-click it to install it in Claude Desktop.
+1. Build the `.mcpb` from a clone with `npm ci && npm run pack`, then double-click it to install it in Claude Desktop.
 2. Open `Settings > Extensions`.
 3. Open the Orbit extension settings.
 4. Add credentials only if you plan to use the matching features:
@@ -42,7 +42,7 @@ diagrams, brand-header spec generation, and workspace bootstrap all run on it
 as-is (see "What Works Without Extra Keys" below):
 
 ```bash
-claude mcp add --scope user orbit -- node /path/to/orbit-for-claude/server/index.js
+claude mcp add --scope user orbit -- node /path/to/orbit/server/index.js
 ```
 
 **Full registration.** Add credentials only for the features that need them —
@@ -63,7 +63,7 @@ claude mcp add --scope user \
   --env=ORBIT_STRIPO_REST_API_TOKEN='<token>' \
   --env=ORBIT_STRIPO_WORKSPACE_ID='<id>' \
   --env=ORBIT_STRIPO_MASTER_TEMPLATE_ID='<id>' \
-  orbit -- node /path/to/orbit-for-claude/server/index.js
+  orbit -- node /path/to/orbit/server/index.js
 ```
 
 Three things to know:
